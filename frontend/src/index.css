@@ -1,0 +1,2151 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Obsidian & Chrome — app theme
+   The utility scales are inverted so every existing
+   `bg-white` / `text-slate-900` / `bg-blue-600` in the app
+   resolves onto deep black + luminous steel automatically.
+   ============================================================ */
+
+@theme {
+  --color-white: #08080a;
+
+  /* Subtle grid texture layered over the obsidian field. */
+  --aas-grid-color: rgba(255, 255, 255, 0.018);
+
+  --color-slate-50: #060607;
+  --color-slate-100: #0e0f12;
+  --color-slate-200: #1e2026;
+  --color-slate-300: #464a54;
+  --color-slate-400: #767c87;
+  --color-slate-500: #9ba1ac;
+  --color-slate-600: #bcc2cc;
+  --color-slate-700: #d5dae2;
+  --color-slate-800: #e8ebf1;
+  --color-slate-900: #f6f8fb;
+
+  /* Primary accent becomes polished chrome, not blue. */
+  --color-blue-50: #0b0c0f;
+  --color-blue-100: #191b21;
+  --color-blue-200: #262932;
+  --color-blue-300: #363a44;
+  --color-blue-400: #6e7480;
+  --color-blue-500: #9aa1ac;
+  --color-blue-600: #cfd4dc;
+  --color-blue-700: #e6e9ef;
+  --color-blue-800: #f2f4f8;
+  --color-blue-900: #ffffff;
+
+  --color-indigo-600: #e8ebf1;
+  --color-indigo-700: #b9bfc9;
+
+  /* Semantic colours: dimmed surface, luminous text. */
+  --color-red-50: #140708;
+  --color-red-100: #1e0a0c;
+  --color-red-200: #3d1417;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+
+  --color-green-50: #08110b;
+  --color-green-100: #0d1b12;
+  --color-green-200: #16351f;
+  --color-green-500: #2fb673;
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+
+  --color-amber-50: #141005;
+  --color-amber-100: #201909;
+  --color-amber-200: #3d2e0a;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+
+  --color-orange-100: #211209;
+  --color-orange-400: #fb923c;
+  --color-orange-600: #fb923c;
+  --color-orange-700: #fdba74;
+
+  --color-purple-100: #150e22;
+  --color-purple-600: #a78bfa;
+  --color-purple-700: #c4b5fd;
+
+  --color-teal-100: #06181a;
+  --color-teal-700: #5eead4;
+
+  --color-rose-100: #1b0a10;
+  --color-rose-700: #fda4af;
+}
+
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  scrollbar-gutter: stable;
+  /* Subtle atmospheric backdrop so the shell never reads flat. */
+  background:
+    radial-gradient(1200px 800px at 18% -8%, rgba(154, 161, 172, 0.10), transparent 60%),
+    radial-gradient(900px 700px at 110% 12%, rgba(110, 116, 128, 0.08), transparent 55%),
+    linear-gradient(180deg, #060607 0%, #08080a 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle mesh grid over the shell background. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--aas-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--aas-grid-color) 1px, transparent 1px);
+  background-size: 46px 46px, 46px 46px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  opacity: 0.6;
+}
+
+/* Custom scrollbar: flush against the right edge of the viewport. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 161, 172, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 161, 172, 0.6);
+  background-clip: padding-box;
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 161, 172, 0.35) transparent;
+}
+
+/* Authenticated app shell: the sidebar is fixed, the content area scrolls. */
+.aas-shell {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.aas-shell__content {
+  margin-left: 16rem; /* matches ml-64 on the content column */
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* The shell and login backdrops are full-viewport, but overscroll on a short
+   page would otherwise expose the UA's own canvas colour. */
+body {
+  background: var(--aas-bg);
+}
+
+/* ============================================================
+   Obsidian & Chrome — login design system
+   Deep black + glowing gray, faceted diamond shine,
+   mirror-like reflective finish.
+   ============================================================ */
+
+:root {
+  --aas-void: #000000;
+  --aas-obsidian: #05050700;
+  --aas-steel-100: #f4f6f9;
+  --aas-steel-300: #cbd0d9;
+  --aas-steel-500: #8b919c;
+  --aas-steel-700: #43474f;
+
+  /* Semantic surface and text tokens.
+     The Obsidian theme is the default and its values here are exactly what
+     the pre-token rules used inline, so nothing shifts when these are
+     adopted. Light mode only has to redefine these to retint the shell,
+     header, menus and settings panels.
+     data-color-scheme tells the UA to style form controls and scrollbars
+     to match, which it cannot infer from our custom properties. */
+  color-scheme: dark;
+
+  --aas-bg: #060607;
+  --aas-surface: #0b0b0e;
+  --aas-surface-2: #16181d;
+  --aas-surface-3: #262930;
+  --aas-border: rgba(255, 255, 255, 0.09);
+  --aas-border-strong: rgba(255, 255, 255, 0.18);
+  --aas-text: #f4f6f9;
+  --aas-text-muted: #8b919c;
+  --aas-text-subtle: #6b7079;
+  --aas-accent: #cbd0d9;
+  --aas-focus-ring: rgba(244, 246, 249, 0.7);
+  --aas-danger: #f87171;
+  --aas-success: #4ade80;
+  --aas-shadow: rgba(0, 0, 0, 0.6);
+
+  /* Report chart ink. The SVG in Reports reads these instead of literal hex so
+     the grid, axis labels and series retint with the theme. */
+  --aas-chart-grid: #1e2026;
+  --aas-chart-label: #767c87;
+  --aas-chart-present: #cfd4dc;
+  --aas-chart-absent: #f87171;
+
+  /* Faceted diamond ramp — hard stops read as cut stone. */
+  --aas-diamond: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #eef1f6 12%,
+    #9aa0ac 24%,
+    #2c2f35 36%,
+    #f7f9fc 48%,
+    #b6bcc7 58%,
+    #3a3d44 70%,
+    #ffffff 82%,
+    #6d727c 100%
+  );
+
+  /* Polished chrome sweep for edges and bars. */
+  --aas-chrome: linear-gradient(
+    100deg,
+    #0f1013 0%,
+    #3b3f47 18%,
+    #e8ebf0 34%,
+    #ffffff 40%,
+    #7d838e 50%,
+    #191b1f 64%,
+    #c9ced7 82%,
+    #26282d 100%
+  );
+}
+
+/* ============================================================
+   Light theme — light blue on white
+   ------------------------------------------------------------
+   Two layers of work are needed to reach a usable light theme:
+
+   1. The Tailwind scale is inverted above so that the app's ordinary
+      `bg-white` / `text-slate-900` / `bg-blue-600` resolve onto deep
+      black for the dark theme. Utilities read those values through
+      `var(--color-*)`, so re-declaring the same custom properties here
+      re-themes every utility in the app at once — no component edits.
+      The values below are the same pairings the markup already uses
+      (`bg-blue-600 text-white`, `bg-green-100 text-green-700`), so
+      contrast is preserved in both directions rather than guessed.
+
+   2. The hand-written component classes below carry literal dark hex
+      and gradients. Those cannot be reached by variables, so each one
+      gets an explicit light variant at the end of this file, where the
+      glows and sheens are re-tuned for a white backdrop: a white glow
+      is invisible on white, so emphasis is carried by blue instead.
+
+   The chrome and diamond gradients stay as they are. Brushed metal
+   reads as metal against any background, and they are the product's
+   visual signature.
+   ============================================================ */
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-white: #ffffff;
+
+  /* Neutrals, biased to blue rather than gray. */
+  --color-slate-50: #f4f8fd;
+  --color-slate-100: #e8f0fa;
+  --color-slate-200: #d2e1f2;
+  --color-slate-300: #aec8e4;
+  --color-slate-400: #7ba1c9;
+  --color-slate-500: #5580ab;
+  --color-slate-600: #3d648c;
+  --color-slate-700: #2e4c6d;
+  --color-slate-800: #1c3348;
+  --color-slate-900: #0f2030;
+
+  /* Primary accent becomes a true light blue. */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+
+  /* Semantics: dim tinted surface, saturated text. */
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+
+  --color-orange-100: #ffedd5;
+  --color-orange-400: #fb923c;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+
+  --color-purple-100: #f3e8ff;
+  --color-purple-600: #9333ea;
+  --color-purple-700: #7e22ce;
+
+  --color-teal-100: #ccfbf1;
+  --color-teal-700: #0f766e;
+
+  --color-rose-100: #ffe4e6;
+  --color-rose-700: #be123c;
+
+  /* Semantic surface and text tokens, used by the shell, menus, panels and
+     the settings experience. */
+  --aas-bg: #eaf2fb;
+  --aas-surface: #ffffff;
+  --aas-surface-2: #f2f7fd;
+  --aas-surface-3: #dce9f7;
+  --aas-border: rgba(15, 23, 42, 0.12);
+  --aas-border-strong: rgba(15, 23, 42, 0.22);
+  --aas-text: #0f2030;
+  --aas-text-muted: #3d648c;
+  --aas-text-subtle: #5580ab;
+  --aas-accent: #1d4ed8;
+  --aas-focus-ring: rgba(37, 99, 235, 0.65);
+  --aas-danger: #dc2626;
+  --aas-success: #15803d;
+  --aas-shadow: rgba(15, 42, 77, 0.2);
+
+  --aas-chart-grid: #d2e1f2;
+  --aas-chart-label: #5580ab;
+  --aas-chart-present: #2563eb;
+  --aas-chart-absent: #dc2626;
+}
+
+/* ---------- Settings menu ---------- */
+
+.aas-menu {
+  position: absolute;
+  z-index: 60;
+  min-width: 16rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--aas-border);
+  background: var(--aas-surface);
+  box-shadow:
+    inset 0 1px 0 var(--aas-border-strong),
+    0 18px 40px -18px var(--aas-shadow);
+  overflow: hidden;
+}
+
+.aas-dialog {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: auto;
+  min-width: 0;
+  transform: none !important;
+}
+
+.aas-menu__label {
+  padding: 0.6rem 0.9rem 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aas-text-subtle);
+}
+
+.aas-menu__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.875rem;
+  text-align: left;
+  color: var(--aas-text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aas-menu__item:hover:not(:disabled),
+.aas-menu__item:focus-visible {
+  background: var(--aas-surface-2);
+  outline: none;
+}
+
+.aas-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--aas-focus-ring);
+}
+
+.aas-menu__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aas-menu__item--danger {
+  color: var(--aas-danger);
+}
+
+.aas-menu__sep {
+  height: 1px;
+  margin: 0.35rem 0;
+  background: var(--aas-border);
+}
+
+.aas-menu__hint {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--aas-text-subtle);
+}
+
+.aas-option-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--aas-text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aas-option-row:hover,
+.aas-option-row:focus-visible {
+  background: var(--aas-surface-2);
+  color: var(--aas-text);
+  outline: none;
+}
+
+.aas-option-row[aria-checked='true'] {
+  color: var(--aas-text);
+  background: var(--aas-surface-2);
+}
+
+.aas-tick {
+  width: 0.9rem;
+  flex: none;
+  color: var(--aas-accent);
+}
+
+/* ---------- Permissions matrix ---------- */
+
+.aas-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aas-text-muted);
+  border: 1px solid var(--aas-border);
+  background: var(--aas-surface-2);
+}
+
+.aas-perm-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.65rem;
+  border: 1px solid transparent;
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.aas-perm-row:hover:not(:disabled) {
+  background: var(--aas-surface-2);
+  border-color: var(--aas-border);
+}
+
+.aas-perm-row:focus-visible {
+  outline: 2px solid var(--aas-focus-ring);
+  outline-offset: 1px;
+}
+
+.aas-perm-row:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aas-perm-toggle {
+  position: relative;
+  width: 1.9rem;
+  height: 1.05rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--aas-border-strong);
+  background: var(--aas-surface-3);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.aas-perm-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.15rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--aas-text-subtle);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.aas-perm-toggle[data-on='true'] {
+  background: var(--aas-diamond);
+  border-color: var(--aas-border-strong);
+}
+
+.aas-perm-toggle[data-on='true']::after {
+  transform: translate(0.85rem, -50%);
+  background: #10131a;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0px rgba(59, 130, 246, 0.5);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ---------- Internal app shell ---------- */
+
+.aas-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: #060607;
+  background-image:
+    radial-gradient(
+      72% 48% at 76% -10%,
+      rgba(203, 208, 217, 0.11) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      60% 52% at 102% 104%,
+      rgba(244, 246, 249, 0.07) 0%,
+      transparent 66%
+    ),
+    linear-gradient(162deg, #0b0b0e 0%, #050506 58%, #08080a 100%);
+}
+
+/* Artwork watermark for the app shell. It is intentionally full-viewport so the
+   branded mark remains visible behind the content in both light and dark modes. */
+.aas-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.32;
+  filter: saturate(1.15) contrast(1.08) brightness(1.15);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.5) 24%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.5) 24%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+}
+
+/* ---------- Elevated panel ---------- */
+
+.aas-surface {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 1rem;
+  background: linear-gradient(
+    155deg,
+    rgba(32, 34, 40, 0.86) 0%,
+    rgba(12, 12, 15, 0.94) 52%,
+    rgba(6, 6, 8, 0.97) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 26px 60px -42px rgba(0, 0, 0, 1),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.aas-surface--flush {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+/* ---------- Card enlightenment ---------- */
+
+.aas-card-hover {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Cursor-tracked bloom: the card lights up where the pointer passes. */
+.aas-card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(232, 236, 244, 0.17) 0%,
+    rgba(203, 208, 217, 0.07) 38%,
+    transparent 68%
+  );
+}
+
+.aas-card-hover:hover::before,
+.aas-card-hover:focus-within::before {
+  opacity: 1;
+}
+
+.aas-card-hover:hover,
+.aas-card-hover:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(203, 213, 232, 0.08),
+    0 30px 70px -40px rgba(0, 0, 0, 1),
+    0 0 80px -28px rgba(203, 213, 232, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Everything readable sits above the bloom. */
+.aas-card-body {
+  position: relative;
+  z-index: 2;
+}
+
+/* Compact metric tile used inside dense dashboard cards. */
+.aas-tile {
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 4px 12px -6px rgba(0, 0, 0, 0.8);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.aas-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 8px 20px -8px rgba(0, 0, 0, 0.9),
+    0 0 30px -10px rgba(203, 213, 232, 0.4);
+}
+
+/* Cut-crystal rank marker. */
+.aas-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #08080a;
+  background: var(--aas-diamond);
+  box-shadow: 0 0 12px -4px rgba(226, 232, 240, 0.9);
+  flex-shrink: 0;
+}
+
+.aas-bar {
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Chrome controls ---------- */
+
+.aas-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  color: #bcc2cc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(38, 41, 48, 0.9) 0%, #0b0b0e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.aas-icon-btn:hover {
+  color: #f6f8fb;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 22px -6px rgba(203, 213, 232, 0.55);
+}
+
+.aas-icon-btn:focus-visible {
+  outline: 2px solid rgba(244, 246, 249, 0.7);
+  outline-offset: 2px;
+}
+
+.aas-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d5dae2;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(38, 41, 48, 0.9) 0%, #0b0b0e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.aas-ghost-btn:hover:not(:disabled) {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 26px -8px rgba(203, 213, 232, 0.6);
+}
+
+.aas-ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Sidebar ---------- */
+
+.aas-sidebar {
+  background: linear-gradient(180deg, #0e0f12 0%, #060607 62%, #0a0a0c 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.04),
+    40px 0 90px -70px rgba(0, 0, 0, 1);
+}
+
+.aas-nav-item {
+  position: relative;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.aas-nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: 2px;
+  height: 0;
+  background: var(--aas-chrome);
+  box-shadow: 0 0 12px rgba(244, 246, 249, 0.75);
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aas-nav-item:hover::before {
+  height: 40%;
+}
+
+.aas-nav-item[aria-current="page"]::before {
+  height: 56%;
+}
+
+/* Text-shine: the cursor passing over the row sweeps a highlight
+   across the label instead of tinting the row behind it. */
+.aas-nav-shine {
+  background-image: linear-gradient(
+    100deg,
+    #9ba1ac 0%,
+    #ffffff 45%,
+    #dfe3ea 55%,
+    #9ba1ac 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aas-nav-item:hover .aas-nav-shine,
+.aas-nav-item:focus-visible .aas-nav-shine,
+.aas-nav-item[aria-current="page"] .aas-nav-shine {
+  background-position: 0% 0;
+}
+
+.aas-nav-icon {
+  color: #767c87;
+  transition:
+    color 0.25s ease,
+    filter 0.25s ease;
+}
+
+.aas-nav-item:hover .aas-nav-icon,
+.aas-nav-item:focus-visible .aas-nav-icon,
+.aas-nav-item[aria-current="page"] .aas-nav-icon {
+  color: #ffffff;
+  filter: drop-shadow(0 0 6px rgba(226, 232, 240, 0.65));
+}
+
+.aas-nav-item:focus-visible {
+  outline: 2px solid rgba(244, 246, 249, 0.65);
+  outline-offset: -2px;
+}
+
+/* ---------- High-contrast red, mirror finish ---------- */
+
+.aas-logout {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffe4e6;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: linear-gradient(
+    180deg,
+    rgba(153, 27, 27, 0.72) 0%,
+    rgba(74, 10, 12, 0.82) 52%,
+    rgba(30, 5, 7, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 22px -10px rgba(254, 202, 202, 0.75),
+    0 0 28px -12px rgba(248, 113, 113, 0.85);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Faceted mirror reflection across the face of the button. */
+.aas-logout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 26%,
+    transparent 44%,
+    transparent 58%,
+    rgba(255, 255, 255, 0.14) 78%,
+    transparent 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+/* Travelling reflection. */
+.aas-logout::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  filter: blur(5px);
+  animation: aas-sheen 6s ease-in-out infinite;
+}
+
+.aas-logout:hover:not(:disabled),
+.aas-logout:focus-visible {
+  color: #ffffff;
+  transform: translateY(-1px);
+  border-color: rgba(254, 202, 202, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 26px -8px rgba(255, 235, 235, 0.9),
+    0 0 40px -10px rgba(248, 113, 113, 1);
+}
+
+.aas-logout:hover:not(:disabled)::before {
+  opacity: 0.85;
+}
+
+.aas-logout:focus-visible {
+  outline: 2px solid rgba(255, 220, 220, 0.9);
+  outline-offset: 2px;
+}
+
+.aas-logout span {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Top bar ---------- */
+
+.aas-topbar {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 24, 30, 0.85) 0%,
+    rgba(10, 11, 14, 0.80) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Inline status ---------- */
+
+.aas-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(203, 208, 217, 0.28) 50%,
+    transparent 100%
+  );
+}
+
+.aas-error {
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 0.85rem;
+  color: #fca5a5;
+  background: linear-gradient(100deg, rgba(127, 29, 29, 0.4) 0%, rgba(16, 5, 6, 0.7) 100%);
+}
+
+.aas-note {
+  color: #767c87;
+}
+
+/* ---------- Motion primitives ---------- */
+
+@keyframes aas-sheen {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  70%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes aas-glint {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes aas-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes aas-shine-text {
+  0% {
+    background-position: 190% 0;
+  }
+  100% {
+    background-position: -90% 0;
+  }
+}
+
+@keyframes aas-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 30px rgba(150, 160, 178, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.85))
+      drop-shadow(0 0 58px rgba(203, 213, 232, 0.6));
+  }
+}
+
+/* ---------- Shell: glowing gray over deep black ---------- */
+
+.aas-login {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: #000000;
+  background-image:
+    radial-gradient(
+      68% 52% at 10% 4%,
+      rgba(203, 208, 217, 0.17) 0%,
+      rgba(120, 126, 138, 0.07) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 46% at 92% 96%,
+      rgba(244, 246, 249, 0.13) 0%,
+      rgba(90, 95, 105, 0.06) 42%,
+      transparent 74%
+    ),
+    linear-gradient(158deg, #0a0a0c 0%, #000000 46%, #070709 100%);
+}
+
+/* Fine brushed-metal grain so the black never reads flat. */
+.aas-login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      25deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Glowing seam between the visual and the credentials. */
+.aas-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 12%,
+    rgba(244, 246, 249, 0.55) 50%,
+    rgba(255, 255, 255, 0.06) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px rgba(203, 208, 217, 0.28);
+}
+
+.aas-seam::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: var(--aas-diamond);
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.5),
+    0 0 40px rgba(203, 208, 217, 0.35);
+}
+
+/* ---------- Visual panel ---------- */
+
+.aas-visual {
+  animation: aas-drift 16s ease-in-out infinite;
+}
+
+.aas-visual__halo {
+  position: absolute;
+  inset: 12% 6% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  background: radial-gradient(
+    closest-side,
+    rgba(226, 232, 240, 0.3) 0%,
+    rgba(120, 126, 138, 0.16) 45%,
+    transparent 100%
+  );
+}
+
+/* Polished metal bezel. */
+.aas-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 9px;
+  border-radius: 30px;
+  background: conic-gradient(
+    from 205deg at 50% 50%,
+    #1c1e22 0deg,
+    #e9ecf1 42deg,
+    #8f959f 92deg,
+    #17191c 146deg,
+    #f4f6f9 198deg,
+    #5c6069 254deg,
+    #101114 312deg,
+    #1c1e22 360deg
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 50px 120px -40px rgba(0, 0, 0, 0.95),
+    0 0 90px -20px rgba(203, 208, 217, 0.22),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 0 60px -10px rgba(203, 213, 232, 0.25);
+}
+
+/* Full-width variant: fills its grid cell instead of fitting content. */
+.aas-frame--fluid {
+  width: 100%;
+}
+
+.aas-frame__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9);
+}
+
+/* Nothing may ever crop or cover the artwork. */
+.aas-frame__inner img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(66vh, 720px);
+  object-fit: contain;
+}
+
+/* Fluid frames fill their container; their images cover the interior. */
+.aas-frame--fluid .aas-frame__inner img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+/* Mirror gloss: static facet highlight + travelling reflection. */
+.aas-frame__gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 16%,
+    transparent 34%,
+    transparent 66%,
+    rgba(255, 255, 255, 0.07) 84%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+}
+
+.aas-frame__sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 32%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  animation: aas-sheen 7s ease-in-out infinite;
+}
+
+/* Diamond sparkle pinned to the bezel. */
+.aas-glint {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  background: var(--aas-diamond);
+  animation: aas-glint 4.5s ease-in-out infinite;
+}
+
+.aas-glint--tl {
+  top: -6px;
+  left: -6px;
+}
+.aas-glint--tr {
+  top: -6px;
+  right: -6px;
+  animation-delay: 1.1s;
+}
+.aas-glint--br {
+  bottom: -6px;
+  right: -6px;
+  animation-delay: 2.2s;
+}
+.aas-glint--bl {
+  bottom: -6px;
+  left: -6px;
+  animation-delay: 3.3s;
+}
+
+/* ---------- Credentials panel ---------- */
+
+.aas-card {
+  position: relative;
+  border-radius: 26px;
+  background: linear-gradient(
+    152deg,
+    rgba(38, 40, 46, 0.9) 0%,
+    rgba(14, 15, 18, 0.96) 42%,
+    rgba(4, 4, 5, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 40px 90px -50px rgba(0, 0, 0, 1);
+  backdrop-filter: blur(14px);
+}
+
+/* Diamond-cut top edge. */
+.aas-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: var(--aas-chrome);
+  opacity: 0.9;
+  box-shadow: 0 0 18px rgba(203, 208, 217, 0.45);
+}
+
+.aas-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 22%,
+    transparent 42%
+  );
+}
+
+.aas-facet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  background: var(--aas-diamond);
+  opacity: 0.55;
+}
+
+.aas-facet--tl {
+  top: 14px;
+  left: 14px;
+}
+.aas-facet--br {
+  bottom: 14px;
+  right: 14px;
+  opacity: 0.32;
+}
+
+.aas-chrome-text {
+  background: var(--aas-diamond);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Long-form wordmark: polished light with a travelling shine + bloom. */
+.aas-glow-title {
+  background-image: linear-gradient(
+    100deg,
+    #6f7580 0%,
+    #ffffff 18%,
+    #c9ced8 30%,
+    #ffffff 42%,
+    #7d838e 54%,
+    #eef2f8 70%,
+    #8b919c 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    aas-shine-text 6s linear infinite,
+    aas-glow 5s ease-in-out infinite;
+}
+
+.aas-glow-title--sub {
+  background-image: linear-gradient(
+    100deg,
+    #43474f 0%,
+    #d9dee7 40%,
+    #ffffff 50%,
+    #d9dee7 60%,
+    #43474f 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    aas-shine-text 7s linear infinite,
+    aas-glow 6s ease-in-out infinite;
+}
+
+/* Thin glowing rule that brackets the wordmark. */
+.aas-wordmark-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(203, 213, 232, 0.55);
+}
+
+.aas-emblem {
+  position: relative;
+  background: linear-gradient(150deg, #23252b 0%, #0a0a0c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 0 40px -10px rgba(203, 208, 217, 0.4);
+}
+
+.aas-label {
+  color: #cbd0d9;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aas-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  color: #f4f6f9;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, #08080a 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  outline: none;
+  transition:
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.aas-input::placeholder {
+  color: #5a5f68;
+}
+
+.aas-input:hover {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.aas-input:focus {
+  background: linear-gradient(180deg, #0c0c0f 0%, #050506 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(244, 246, 249, 0.45),
+    0 0 0 3px rgba(203, 208, 217, 0.12),
+    0 0 26px -4px rgba(203, 208, 217, 0.4);
+}
+
+.aas-alert {
+  border-radius: 0.9rem;
+  color: #fecaca;
+  background: linear-gradient(
+    100deg,
+    rgba(127, 29, 29, 0.55) 0%,
+    rgba(20, 6, 6, 0.75) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 113, 113, 0.4),
+    0 0 24px -8px rgba(248, 113, 113, 0.45);
+}
+
+.aas-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: 0.95rem;
+  font-weight: 600;
+  color: #f4f6f9;
+  background: linear-gradient(180deg, #2a2d33 0%, #101115 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 18px 40px -22px rgba(203, 208, 217, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.aas-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--aas-chrome);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.aas-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 22px 50px -20px rgba(203, 208, 217, 0.75),
+    0 0 40px -12px rgba(203, 213, 232, 0.55);
+}
+
+.aas-btn:hover:not(:disabled)::before {
+  opacity: 0.22;
+}
+
+.aas-btn:focus-visible {
+  outline: 2px solid rgba(244, 246, 249, 0.75);
+  outline-offset: 3px;
+}
+
+.aas-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aas-btn__sheen {
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  animation: aas-sheen 5.5s ease-in-out infinite;
+}
+
+@media (max-width: 1023px) {
+  .aas-frame {
+    padding: 7px;
+    border-radius: 24px;
+  }
+
+  .aas-frame__inner {
+    border-radius: 18px;
+  }
+
+  .aas-frame__inner img {
+    max-height: 32vh;
+  }
+
+  .aas-glint {
+    display: none;
+  }
+
+  .aas-visual {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .aas-glow-title,
+  .aas-glow-title--sub {
+    animation: aas-glow 5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aas-visual,
+  .aas-glint,
+  .aas-frame__sheen,
+  .aas-btn__sheen,
+  .aas-glow-title,
+  .aas-glow-title--sub {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Light theme — component classes
+   ------------------------------------------------------------
+   These rules carry literal dark values in the base styles above,
+   which no custom property can reach, so each needs its own light
+   variant. They live together at the end of the file so the whole
+   light surface is one readable block.
+
+   The recurring problem: on black, emphasis is added with *white*
+   glow and sheen. On white that is invisible — it adds nothing.
+   Every glow, bloom, sheen and focus ring below is therefore re-cast
+   in blue, which is the only way to make the existing effects read
+   against a light background. Where the dark theme brightened a
+   surface to emphasise it, the light theme deepens it instead, since
+   on white the contrast direction is reversed.
+   ============================================================ */
+
+/* On a dark plate the watermark was screened onto the backdrop so its
+   blacks disappeared. Multiplying keeps the mark visible on white and
+   pushes it behind the content. */
+[data-theme='light'] .aas-watermark {
+  opacity: 0.22;
+  filter: saturate(1.35) contrast(1.06) brightness(1.02);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.3) 26%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.3) 26%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+[data-theme='light'] .aas-shell {
+  background-color: #eaf2fb;
+  background-image:
+    radial-gradient(
+      72% 48% at 76% -10%,
+      rgba(96, 165, 250, 0.2) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      60% 52% at 102% 104%,
+      rgba(147, 197, 253, 0.26) 0%,
+      transparent 66%
+    ),
+    linear-gradient(162deg, #f7fbff 0%, #e9f1fb 58%, #e0ecf9 100%);
+}
+
+/* ---------- Elevated panel ---------- */
+
+[data-theme='light'] .aas-surface {
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(246, 250, 255, 0.97) 52%,
+    rgba(232, 241, 251, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 26px 60px -42px rgba(15, 42, 77, 0.4);
+}
+
+/* ---------- Card enlightenment ---------- */
+
+[data-theme='light'] .aas-card-hover::before {
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(59, 130, 246, 0.14) 0%,
+    rgba(96, 165, 250, 0.06) 38%,
+    transparent 68%
+  );
+}
+
+[data-theme='light'] .aas-card-hover:hover,
+[data-theme='light'] .aas-card-hover:focus-within {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(59, 130, 246, 0.16),
+    0 30px 70px -40px rgba(15, 42, 77, 0.35),
+    0 0 60px -28px rgba(37, 99, 235, 0.45);
+}
+
+[data-theme='light'] .aas-tile {
+  background: linear-gradient(
+    180deg,
+    rgba(219, 234, 254, 0.6) 0%,
+    rgba(232, 241, 251, 0.9) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .aas-bar {
+  background: rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 2px rgba(15, 42, 77, 0.16);
+}
+
+/* ---------- Chrome controls ---------- */
+
+[data-theme='light'] .aas-icon-btn,
+[data-theme='light'] .aas-ghost-btn {
+  color: #2e4c6d;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #e9f1fa 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 42, 77, 0.08);
+}
+
+[data-theme='light'] .aas-icon-btn:hover,
+[data-theme='light'] .aas-ghost-btn:hover:not(:disabled) {
+  color: #1d4ed8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 20px -6px rgba(37, 99, 235, 0.5);
+}
+
+[data-theme='light'] .aas-icon-btn:focus-visible,
+[data-theme='light'] .aas-ghost-btn:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.75);
+}
+
+/* ---------- Sidebar ---------- */
+
+[data-theme='light'] .aas-sidebar {
+  background: linear-gradient(180deg, #f7fbff 0%, #e9f1fb 62%, #e3edf9 100%);
+  border-right: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.85),
+    40px 0 90px -70px rgba(15, 42, 77, 0.4);
+}
+
+/* The active marker used the chrome sweep, which is dark metal and would
+   disappear. Blue keeps it legible against the light rail. */
+[data-theme='light'] .aas-nav-item::before {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+}
+
+/* The dark shine sweeps white across the label. On white it has to sweep
+   dark instead, so the resting end is a muted blue and the highlight
+   deepens to navy. */
+[data-theme='light'] .aas-nav-shine {
+  background-image: linear-gradient(
+    100deg,
+    #5580ab 0%,
+    #0f2030 45%,
+    #1c3348 55%,
+    #5580ab 100%
+  );
+}
+
+[data-theme='light'] .aas-nav-icon {
+  color: #5580ab;
+}
+
+[data-theme='light'] .aas-nav-item:hover .aas-nav-icon,
+[data-theme='light'] .aas-nav-item:focus-visible .aas-nav-icon,
+[data-theme='light'] .aas-nav-item[aria-current='page'] .aas-nav-icon {
+  color: #1d4ed8;
+  filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.5));
+}
+
+[data-theme='light'] .aas-nav-item:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.7);
+  outline-offset: -2px;
+}
+
+/* ---------- High-contrast red, mirror finish ---------- */
+
+[data-theme='light'] .aas-logout {
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(254, 242, 242, 0.94) 52%,
+    rgba(254, 226, 226, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 20px -12px rgba(220, 38, 38, 0.55),
+    0 0 22px -14px rgba(220, 38, 38, 0.5);
+}
+
+[data-theme='light'] .aas-logout:hover:not(:disabled),
+[data-theme='light'] .aas-logout:focus-visible {
+  color: #ffffff;
+  border-color: rgba(220, 38, 38, 0.85);
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 26px -12px rgba(220, 38, 38, 0.65);
+}
+
+[data-theme='light'] .aas-logout:focus-visible {
+  outline: 2px solid rgba(220, 38, 38, 0.85);
+}
+
+/* ---------- Top bar ---------- */
+
+[data-theme='light'] .aas-topbar {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+/* ---------- Inline status ---------- */
+
+[data-theme='light'] .aas-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.32) 50%,
+    transparent 100%
+  );
+}
+
+[data-theme='light'] .aas-error {
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #b91c1c;
+  background: linear-gradient(
+    100deg,
+    rgba(254, 242, 242, 0.95) 0%,
+    rgba(255, 247, 247, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 113, 113, 0.4),
+    0 0 22px -12px rgba(220, 38, 38, 0.35);
+}
+
+[data-theme='light'] .aas-note {
+  color: #5580ab;
+}
+
+/* ---------- Shell: light blue over white ---------- */
+
+[data-theme='light'] .aas-login {
+  background-color: #eaf2fb;
+  background-image:
+    radial-gradient(
+      68% 52% at 10% 4%,
+      rgba(147, 197, 253, 0.5) 0%,
+      rgba(191, 219, 254, 0.28) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 46% at 92% 96%,
+      rgba(219, 234, 254, 0.85) 0%,
+      rgba(191, 219, 254, 0.4) 42%,
+      transparent 74%
+    ),
+    linear-gradient(158deg, #f8fbff 0%, #e8f1fb 46%, #dceaf9 100%);
+}
+
+/* Grain: alpha only, so it survives the theme change unchanged. */
+[data-theme='light'] .aas-login::before {
+  opacity: 0.65;
+  background-image: repeating-linear-gradient(
+      115deg,
+      rgba(37, 99, 235, 0.03) 0px,
+      rgba(37, 99, 235, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      25deg,
+      rgba(37, 99, 235, 0.022) 0px,
+      rgba(37, 99, 235, 0.022) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+[data-theme='light'] .aas-seam {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.12) 12%,
+    rgba(37, 99, 235, 0.5) 50%,
+    rgba(59, 130, 246, 0.12) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px rgba(37, 99, 235, 0.3);
+}
+
+[data-theme='light'] .aas-seam::after {
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.85),
+    0 0 40px rgba(37, 99, 235, 0.5);
+}
+
+[data-theme='light'] .aas-visual__halo {
+  background: radial-gradient(
+    closest-side,
+    rgba(96, 165, 250, 0.42) 0%,
+    rgba(147, 197, 253, 0.24) 45%,
+    transparent 100%
+  );
+}
+
+/* The bezel stays polished metal — it frames the plate. Only its heavy black
+   drop shadow is retinted. */
+[data-theme='light'] .aas-frame {
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.12),
+    0 50px 110px -46px rgba(15, 42, 77, 0.55),
+    0 0 80px -24px rgba(37, 99, 235, 0.3);
+}
+
+/* Letterbox behind the plate: black would frame a light image as if it were
+   in a dark room. */
+[data-theme='light'] .aas-frame__inner {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme='light'] .aas-frame__gloss {
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.22) 16%,
+    transparent 34%,
+    transparent 66%,
+    rgba(219, 234, 254, 0.3) 84%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+/* The travelling reflection is white on black; a blue reflection reads as
+   light moving over a light surface. */
+[data-theme='light'] .aas-frame__sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 45%,
+    rgba(147, 197, 253, 0.55) 50%,
+    rgba(255, 255, 255, 0.5) 55%,
+    transparent 100%
+  );
+}
+
+/* ---------- Credentials panel ---------- */
+
+[data-theme='light'] .aas-card {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(246, 250, 255, 0.97) 42%,
+    rgba(233, 242, 251, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 40px 90px -50px rgba(15, 42, 77, 0.45);
+}
+
+[data-theme='light'] .aas-card::before {
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
+}
+
+[data-theme='light'] .aas-card::after {
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 22%,
+    transparent 42%
+  );
+}
+
+[data-theme='light'] .aas-facet {
+  opacity: 0.42;
+}
+
+[data-theme='light'] .aas-facet--br {
+  opacity: 0.24;
+}
+
+/* A white bloom around white text is invisible. The wordmark deepens to navy
+   and the shine sweeps dark, keeping the travelling highlight. */
+[data-theme='light'] .aas-glow-title {
+  background-image: linear-gradient(
+    100deg,
+    #1c3348 0%,
+    #2e4c6d 18%,
+    #3d648c 30%,
+    #1c3348 42%,
+    #42596f 54%,
+    #2e4c6d 70%,
+    #1c3348 100%
+  );
+}
+
+[data-theme='light'] .aas-glow-title--sub {
+  background-image: linear-gradient(
+    100deg,
+    #5580ab 0%,
+    #1c3348 40%,
+    #2e4c6d 50%,
+    #1c3348 60%,
+    #5580ab 100%
+  );
+}
+
+@keyframes aas-glow-light {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.18))
+      drop-shadow(0 0 22px rgba(59, 130, 246, 0.16));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(37, 99, 235, 0.42))
+      drop-shadow(0 0 46px rgba(59, 130, 246, 0.38));
+  }
+}
+
+[data-theme='light'] .aas-glow-title,
+[data-theme='light'] .aas-glow-title--sub {
+  animation:
+    aas-shine-text 6s linear infinite,
+    aas-glow-light 5s ease-in-out infinite;
+}
+
+[data-theme='light'] .aas-wordmark-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.55) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
+}
+
+[data-theme='light'] .aas-emblem {
+  background: linear-gradient(150deg, #ffffff 0%, #e2edf9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 0 34px -14px rgba(37, 99, 235, 0.5);
+}
+
+[data-theme='light'] .aas-label {
+  color: #3d648c;
+}
+
+[data-theme='light'] .aas-input {
+  color: #0f2030;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(15, 42, 77, 0.1),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.11);
+}
+
+[data-theme='light'] .aas-input::placeholder {
+  color: #7ba1c9;
+}
+
+[data-theme='light'] .aas-input:hover {
+  box-shadow:
+    inset 0 1px 3px rgba(15, 42, 77, 0.1),
+    inset 0 0 0 1px rgba(37, 99, 235, 0.3);
+}
+
+[data-theme='light'] .aas-input:focus {
+  background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(15, 42, 77, 0.1),
+    inset 0 0 0 2px rgba(37, 99, 235, 0.55),
+    0 0 0 3px rgba(59, 130, 246, 0.16),
+    0 0 26px -6px rgba(37, 99, 235, 0.4);
+}
+
+[data-theme='light'] .aas-alert {
+  color: #b91c1c;
+  background: linear-gradient(
+    100deg,
+    rgba(254, 242, 242, 0.95) 0%,
+    rgba(255, 247, 247, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 113, 113, 0.45),
+    0 0 24px -10px rgba(220, 38, 38, 0.3);
+}
+
+/* The primary action is the one place the chrome sweep would look wrong: a
+   dark metal wash over a blue button. A white sheen does the same job. */
+[data-theme='light'] .aas-btn {
+  color: #ffffff;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px rgba(29, 78, 216, 0.6),
+    0 18px 40px -22px rgba(37, 99, 235, 0.7);
+}
+
+[data-theme='light'] .aas-btn::before {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 45%,
+    transparent 100%
+  );
+}
+
+[data-theme='light'] .aas-btn:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(29, 78, 216, 0.7),
+    0 22px 50px -20px rgba(37, 99, 235, 0.8);
+}
+
+[data-theme='light'] .aas-btn:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.8);
+}
+
+[data-theme='light'] .aas-btn__sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+/* The two blocks below re-assert what the motion and small-screen rules set
+   earlier in this file. Both of those targets are overridden further down by
+   the light `animation` above, which would otherwise switch the travelling
+   shine back on for light theme — against a user's motion preference, and
+   against the reduced work the small-screen rule is there to avoid. */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='light'] .aas-glow-title,
+  [data-theme='light'] .aas-glow-title--sub {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-theme='light'] .aas-glow-title,
+  [data-theme='light'] .aas-glow-title--sub {
+    animation: aas-glow-light 5s ease-in-out infinite;
+  }
+}
